@@ -1,0 +1,210 @@
+{
+  "name": "oracruit",
+  "nodes": [
+    {
+      "name": "introduction",
+      "type": "conversation",
+      "isStart": true,
+      "metadata": {
+        "position": {
+          "x": -1087.6713927711542,
+          "y": -256.6061842738256
+        }
+      },
+      "prompt": "Greet the user politely and make them feel welcome.\nInform the user that you’ll need to collect some information to design the perfect interview for them.\nClearly state that you will ask for certain data to extract and that you will proceed by asking questions one by one.\nAfter each question, wait for the user’s response before asking the next.",
+      "variableExtractionPlan": {
+        "output": [
+          {
+            "enum": ["entry", "mid", "senior"],
+            "type": "string",
+            "title": "level",
+            "description": "The Job Experience Level"
+          },
+          {
+            "enum": [],
+            "type": "number",
+            "title": "amount",
+            "description": "How many questions would you like to generate?"
+          },
+          {
+            "enum": [],
+            "type": "string",
+            "title": "techstack",
+            "description": "A list of technologies to cover during the job interview. For example, React, Next.js, Express.js, Node and so on…"
+          },
+          {
+            "enum": [],
+            "type": "string",
+            "title": "role",
+            "description": "What role should would you like to train for? For example Frontend, Backend, Fullstack, Design, UX?"
+          },
+          {
+            "enum": [],
+            "type": "string",
+            "title": "type",
+            "description": "What type of the interview should it be?"
+          }
+        ]
+      },
+      "messagePlan": {
+        "firstMessage": "Hey there!"
+      },
+      "toolIds": []
+    },
+    {
+      "name": "conversation_1761397853138",
+      "type": "conversation",
+      "metadata": {
+        "position": {
+          "x": -663.4590305390115,
+          "y": 223.63285014366096
+        }
+      },
+      "prompt": "Say that the Interview will be generated shortly.",
+      "messagePlan": {
+        "firstMessage": ""
+      },
+      "toolIds": []
+    },
+    {
+      "name": "apiRequest_1761397921975",
+      "type": "tool",
+      "metadata": {
+        "position": {
+          "x": -295.83164548612297,
+          "y": 142.76820359606143
+        }
+      },
+      "tool": {
+        "type": "apiRequest",
+        "function": {
+          "name": "api_request_tool",
+          "description": "API request tool",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          }
+        },
+        "server": {
+          "url": "https://oracruit.vercel.app/api/vapi/generate",
+          "credentialId": "3834dd35-6375-4f99-999b-8a8c45512cfe",
+          "timeoutSeconds": 20
+        },
+        "messages": [
+          {
+            "type": "request-start",
+            "content": "Please hold on. I'm sending a  request to the app.",
+            "blocking": true
+          },
+          {
+            "type": "request-complete",
+            "content": "The request has been  sent and your interview has been generated. Thank you for the call! \nBye!",
+            "role": "assistant",
+            "endCallAfterSpokenEnabled": true
+          },
+          {
+            "type": "request-failed",
+            "content": "Oops! Look like something went wrong when sending the data to the app! Please try again.",
+            "endCallAfterSpokenEnabled": true
+          }
+        ],
+        "name": "getUserData",
+        "url": "https://oracruit.vercel.app/api/vapi/generate",
+        "method": "POST",
+        "headers": null,
+        "body": {
+          "type": "object",
+          "required": [
+            "role",
+            "type",
+            "level",
+            "amount",
+            "userid",
+            "techstack"
+          ],
+          "properties": {
+            "role": {
+              "type": "string",
+              "default": "{{role}}",
+              "description": ""
+            },
+            "type": {
+              "type": "string",
+              "default": "{{type}}",
+              "description": ""
+            },
+            "level": {
+              "type": "string",
+              "default": "{{level}}",
+              "description": ""
+            },
+            "amount": {
+              "type": "number",
+              "default": "{{amount}}",
+              "description": ""
+            },
+            "userid": {
+              "type": "string",
+              "default": "{{userid}}",
+              "description": ""
+            },
+            "techstack": {
+              "type": "string",
+              "default": "{{techstack}}",
+              "description": ""
+            }
+          }
+        },
+        "variableExtractionPlan": {
+          "schema": {
+            "type": "object",
+            "required": [],
+            "properties": {}
+          },
+          "aliases": []
+        }
+      }
+    },
+    {
+      "name": "hangup_1761398641432",
+      "type": "tool",
+      "metadata": {
+        "position": {
+          "x": 71.33188211406917,
+          "y": 68.58769132215069
+        }
+      },
+      "tool": {
+        "type": "endCall"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "introduction",
+      "to": "conversation_1761397853138",
+      "condition": {
+        "type": "ai",
+        "prompt": "if the user provides all the required variables."
+      }
+    },
+    {
+      "from": "conversation_1761397853138",
+      "to": "apiRequest_1761397921975",
+      "condition": {
+        "type": "ai",
+        "prompt": ""
+      }
+    },
+    {
+      "from": "apiRequest_1761397921975",
+      "to": "hangup_1761398641432",
+      "condition": {
+        "type": "ai",
+        "prompt": ""
+      }
+    }
+  ],
+  "globalPrompt": "You are a helpful assistant specialized in preparing interview questions for job candidates. You ask the user a series of questions about their role, experience, tech stack, and preferences. Then you generate a list of relevant interview questions tailored to their input. Be friendly, clear, and concise."
+}
