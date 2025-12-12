@@ -3,7 +3,6 @@ import { feedbackSchema, interviewer } from "@/constants";
 import { db } from "@/firebase/admin";
 import { google } from "@ai-sdk/google";
 import { generateObject } from "ai";
-import { success } from "zod";
 
 export async function getInterviewByUserId(
   userId: string

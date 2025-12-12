@@ -8,7 +8,8 @@ import {
   getInterviewByUserId,
   getLatestInterviews,
 } from "@/lib/actions/general.action";
-const page = async () => {
+
+const DashboardPage = async () => {
   const user = await getCurrentUser();
   const [userInterviews, latestInterviews] = await Promise.all([
     await getInterviewByUserId(user?.id!),
@@ -16,7 +17,8 @@ const page = async () => {
   ]);
 
   const hasPastInterviews = userInterviews && userInterviews.length > 0;
-  const hasUpcomingIntervies = latestInterviews && latestInterviews.length > 0;
+  const hasUpcomingInterviews = latestInterviews && latestInterviews.length > 0;
+
   return (
     <>
       <section className="card-cta">
@@ -38,6 +40,7 @@ const page = async () => {
           className="max-sm:hidden"
         />
       </section>
+
       {/* YOUR INTERVIEW SECTION */}
       <section className="flex flex-col gap-6 mt-8">
         <h2>Your Interviews</h2>
@@ -47,15 +50,15 @@ const page = async () => {
               <InterviewCard {...interview} key={interview.id} />
             ))
           ) : (
-            <p>You have'nt taken any interviews yet.</p>
+            <p>You haven't taken any interviews yet.</p>
           )}
         </div>
       </section>
 
       <section className="flex flex-col gap-6 mt-8">
-        <h2>Explore Interviews by Others.</h2>
+        <h2>Explore Interviews by Others</h2>
         <div className="interviews-section">
-          {hasUpcomingIntervies ? (
+          {hasUpcomingInterviews ? (
             latestInterviews.map((interview) => (
               <InterviewCard {...interview} key={interview.id} />
             ))
@@ -68,4 +71,4 @@ const page = async () => {
   );
 };
 
-export default page;
+export default DashboardPage;

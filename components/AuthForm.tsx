@@ -70,10 +70,11 @@ const AuthForm = ({ type }: { type: FormType }) => {
           return;
         }
         await signIn({
-          email, idToken
-        })
+          email,
+          idToken,
+        });
         toast.success("Sign in Successfully");
-        router.push("/");
+        router.push("/dashboard");
       }
     } catch (error) {
       console.error(error);

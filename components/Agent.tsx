@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import React, { useState, useEffect } from "react";
 import { interviewer } from "@/constants";
 import { createFeedback } from "@/lib/actions/general.action";
+import { toast } from "sonner";
 
 enum CallStatus {
   INACTIVE = "INACTIVE",
@@ -17,11 +18,6 @@ enum CallStatus {
 interface SavedMessage {
   role: "user" | "system" | "assistant";
   content: string;
-}
-interface AgentProps {
-  userName: string;
-  userId: string;
-  type: string;
 }
 
 interface AgentProps {
@@ -46,19 +42,35 @@ const Agent = ({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const onCallStart = () => setCallStatus(CallStatus.ACTIVE);
-    const onCallEnd = () => setCallStatus(CallStatus.FINISHED);
+    const onCallStart = () => {
+      console.log("[VAPI Debug] Event: call-start");
+      setCallStatus(CallStatus.ACTIVE);
+    };
+    const onCallEnd = () => {
+      console.log("[VAPI Debug] Event: call-end");
+      setCallStatus(CallStatus.FINISHED);
+    };
     const onMessage = (message: Message) => {
+      console.log("[VAPI Debug] Event: message", message.type);
       // VAPI transcript type can be "final"/"partial"
       if (message.type === "transcript" && message.transcriptType === "final") {
         const newMessage = { role: message.role, content: message.transcript };
         setMessages((prev) => [...prev, newMessage]);
       }
     };
-    const onSpeechStart = () => setIsSpeaking(true);
-    const onSpeechEnd = () => setIsSpeaking(false);
-    const onError = (error: any) =>
+    const onSpeechStart = () => {
+      console.log("[VAPI Debug] Event: speech-start");
+      setIsSpeaking(true);
+    };
+    const onSpeechEnd = () => {
+      console.log("[VAPI Debug] Event: speech-end");
+      setIsSpeaking(false);
+    };
+    const onError = (error: any) => {
+      console.error("[VAPI Debug] Event: error", error);
       setError(error?.message ?? "Unknown VAPI Error");
+      toast.error(error?.message ?? "Unknown VAPI Error");
+    };
 
     vapi.on("call-start", onCallStart);
     vapi.on("call-end", onCallEnd);
@@ -79,48 +91,51 @@ const Agent = ({
 
   const handleGenerateFeedback = async (messages: SavedMessage[]) => {
     console.log("Generate Feedback here.");
-// server action for generateing feednack
+    // server action for generateing feednack
     const { success, feedbackId: id } = await createFeedback({
       interviewId: interviewId,
       userId: userId,
       transcript: messages,
-    })
+    });
     if (success && id) {
       router.push(`/interview/${interviewId}/feedback`);
     } else {
       console.log("Error saving FeedBack");
-      router.push("/");
+      router.push("/dashboard");
     }
   };
 
   useEffect(() => {
     if (callStatus === CallStatus.FINISHED) {
+      console.log("[VAPI Debug] Call finished, type:", type);
       if (type === "generate") {
-        router.push("/");
+        if (!error) {
+          toast.success("Interview generated! Redirecting to dashboard...");
+          setTimeout(() => router.push("/dashboard"), 1500);
+        }
       } else {
         handleGenerateFeedback(messages);
       }
     }
-  }, [messages, callStatus, type, userId]);
+  }, [messages, callStatus, type, userId, error]);
 
   const handleCall = async () => {
     setCallStatus(CallStatus.CONNECTING);
     setError(null);
 
     try {
-      // Use new VAPI Workflow start signature!
-      setCallStatus(CallStatus.CONNECTING);
+      console.log("[VAPI Debug] Starting call with type:", type);
+      console.log("[VAPI Debug] User info:", { userName, userId });
+      console.log(
+        "[VAPI Debug] Workflow ID:",
+        process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID
+      );
+
       if (type === "generate") {
-        //for running using assistant id.
-        // await vapi.start(
-        //   process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID,
-        //    {
-        //   variableValues: {
-        //     username: userName,
-        //     userid: userId,
-        //   },
-        // });
-        await vapi.start(
+        console.log(
+          "[VAPI Debug] Starting VAPI workflow for interview generation..."
+        );
+        const result = await vapi.start(
           undefined, // assistantId (leave undefined if using workflow)
           undefined, // squadId (if you don't use squads)
           undefined, // provider (leave undefined)
@@ -132,21 +147,29 @@ const Agent = ({
             },
           }
         );
+        console.log("[VAPI Debug] Workflow started successfully:", result);
       } else {
         let formattedQuestions = "";
         if (questions) {
-            formattedQuestions = questions
+          formattedQuestions = questions
             .map((question: string) => `-${question}`)
             .join("\n");
         }
-        await vapi.start(interviewer,{
-          variableValues:{
-            questions : formattedQuestions
-          }
-        })
+        console.log(
+          "[VAPI Debug] Starting interview with questions:",
+          formattedQuestions
+        );
+        await vapi.start(interviewer, {
+          variableValues: {
+            questions: formattedQuestions,
+          },
+        });
       }
     } catch (err: any) {
-      setError(err?.message ?? "Could not start VAPI interview.");
+      console.error("[VAPI Debug] Error starting call:", err);
+      const errorMessage = err?.message ?? "Could not start VAPI interview.";
+      setError(errorMessage);
+      toast.error(errorMessage);
       setCallStatus(CallStatus.INACTIVE);
     }
   };

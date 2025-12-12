@@ -1,0 +1,152 @@
+[VAPI Debug] Starting call with type: generate
+Agent.tsx:126 [VAPI Debug] User info: {userName: 'Hashir Abdullah', userId: '1nn8rKP2ebgwkge7oYfpboHRrnn2'}
+Agent.tsx:127 [VAPI Debug] Workflow ID: a9903b02-e7ff-40a9-ac83-730052cb71dd
+Agent.tsx:133 [VAPI Debug] Starting VAPI workflow for interview generation...
+Agent.tsx:148 [VAPI Debug] Workflow started successfully: {subscriptionLimits: {…}, id: '019b0f4c-1943-777e-a5ec-831503170740', orgId: '86d81030-df00-4e59-b1c3-a5d14b6df9a7', createdAt: '2025-12-11T21:23:24.099Z', updatedAt: '2025-12-11T21:23:24.099Z', …}
+Agent.tsx:46 [VAPI Debug] Event: call-start
+Agent.tsx:54 [VAPI Debug] Event: message assistant.started
+Agent.tsx:54 [VAPI Debug] Event: message status-update
+Agent.tsx:54 [VAPI Debug] Event: message workflow.node.started
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:62 [VAPI Debug] Event: speech-start
+2Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:66 [VAPI Debug] Event: speech-end
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+2Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:62 [VAPI Debug] Event: speech-start
+6Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+2Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+4Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+3Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+5Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:66 [VAPI Debug] Event: speech-end
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+2Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:62 [VAPI Debug] Event: speech-start
+4Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+3Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+5Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:66 [VAPI Debug] Event: speech-end
+2Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+2Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:62 [VAPI Debug] Event: speech-start
+4Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+4Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:66 [VAPI Debug] Event: speech-end
+Agent.tsx:62 [VAPI Debug] Event: speech-start
+8Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:66 [VAPI Debug] Event: speech-end
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+2Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:62 [VAPI Debug] Event: speech-start
+5Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+2Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+9Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:66 [VAPI Debug] Event: speech-end
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+2Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:62 [VAPI Debug] Event: speech-start
+4Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+2Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+5Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:66 [VAPI Debug] Event: speech-end
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:54 [VAPI Debug] Event: message workflow.node.started
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:62 [VAPI Debug] Event: speech-start
+3Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:66 [VAPI Debug] Event: speech-end
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:62 [VAPI Debug] Event: speech-start
+3Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:66 [VAPI Debug] Event: speech-end
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:54 [VAPI Debug] Event: message workflow.node.started
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:62 [VAPI Debug] Event: speech-start
+2Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:66 [VAPI Debug] Event: speech-end
+Agent.tsx:54 [VAPI Debug] Event: message workflow.node.started
+Agent.tsx:54 [VAPI Debug] Event: message conversation-update
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:54 [VAPI Debug] Event: message transcript
+Agent.tsx:62 [VAPI Debug] Event: speech-start
+Agent.tsx:54 [VAPI Debug] Event: message speech-update
+Agent.tsx:50 [VAPI Debug] Event: call-end
+Agent.tsx:54 [VAPI Debug] Event: message status-update
+Agent.tsx:110 [VAPI Debug] Call finished, type: generate
+turbopack-hot-reloader-common.ts:43 [Fast Refresh] rebuilding
+Agent.tsx:66 [VAPI Debug] Event: speech-end
+report-hmr-latency.ts:26 [Fast Refresh] done in 900ms
+turbopack-hot-reloader-common.ts:43 [Fast Refresh] rebuilding
+report-hmr-latency.ts:26 [Fast Refresh] done in 245ms
+turbopack-hot-reloader-common.ts:43 [Fast Refresh] rebuilding
+report-hmr-latency.ts:26 [Fast Refresh] done in 198ms
+turbopack-hot-reloader-common.ts:43 [Fast Refresh] rebuilding
+report-hmr-latency.ts:26 [Fast Refresh] done in 108ms

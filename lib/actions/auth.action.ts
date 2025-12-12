@@ -52,7 +52,7 @@ export async function signIn(params: SignInParams) {
   } catch (error) {
     console.log(error);
     return {
-      succes: false,
+      success: false,
       message: "Failed to log into account.",
     };
   }
