@@ -7,7 +7,7 @@ const LogoutButton = ()  => {
 
   const handleLogout = async () => {
     await logOut();
-    router.push("/sign-in");
+    router.push("/");
   };
 
   return (
