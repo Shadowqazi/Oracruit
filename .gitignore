@@ -46,3 +46,6 @@ next-env.d.ts
 RESEARCH_REFERENCES_GUIDE.md
 QUICK_SEARCH_QUERIES.md
 FYP_DEFENSE_QUESTIONS.md
+
+# clerk configuration (can include secrets)
+/.clerk/

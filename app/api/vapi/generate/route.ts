@@ -2,6 +2,8 @@ import { generateText } from "ai";
 import { google } from "@ai-sdk/google";
 import { db } from "@/firebase/admin";
 import { getRandomInterviewCover } from "@/lib/utils";
+import { auth } from "@clerk/nextjs/server";
+
 export async function GET() {
   return Response.json(
     {
@@ -16,15 +18,34 @@ export async function GET() {
 
 export async function POST(request: Request) {
   console.log("[API Debug] POST /api/vapi/generate called");
+
+  const { userId } = await auth();
+  if (!userId) {
+    return Response.json(
+      { success: false, error: "Unauthorized" },
+      { status: 401 }
+    );
+  }
+
   const { type, role, level, techstack, amount, userid } = await request.json();
+
+  // Ensure the userid in the request matches the authenticated user
+  if (userid !== userId) {
+    console.warn(
+      `[API Security] User ID mismatch: request=${userid}, auth=${userId}`
+    );
+    // We'll use the authenticated userId for safety
+  }
+
   console.log("[API Debug] Request data:", {
     type,
     role,
     level,
     techstack,
     amount,
-    userid,
+    userid: userId,
   });
+
   try {
     const { text: questions } = await generateText({
       model: google("gemini-2.0-flash-001"),
@@ -49,7 +70,7 @@ export async function POST(request: Request) {
       level: level,
       techstack: techstack.split(","),
       questions: JSON.parse(questions),
-      userId: userid,
+      userId: userId,
       finalized: true,
       coverImage: getRandomInterviewCover(),
       createdAt: new Date().toISOString(),
