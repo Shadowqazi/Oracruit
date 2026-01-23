@@ -11,9 +11,14 @@ import {
 
 const DashboardPage = async () => {
   const user = await getCurrentUser();
+
+  if (!user) {
+    return null; // Layout will handle redirect
+  }
+
   const [userInterviews, latestInterviews] = await Promise.all([
-    await getInterviewByUserId(user?.id!),
-    await getLatestInterviews({ userId: user?.id! }),
+    getInterviewByUserId(user.id),
+    getLatestInterviews({ userId: user.id }),
   ]);
 
   const hasPastInterviews = userInterviews && userInterviews.length > 0;

@@ -1,4 +1,5 @@
 "use client";
+import { FormType } from "@/types";
 import { SignIn, SignUp } from "@clerk/nextjs";
 import { dark } from "@clerk/themes";
 import Image from "next/image";
@@ -70,6 +71,7 @@ const AuthForm = ({ type }: { type: FormType }) => {
             routing="path"
             path="/sign-in"
             signUpUrl="/sign-up"
+            forceRedirectUrl="/dashboard"
           />
         ) : (
           <SignUp
@@ -77,6 +79,7 @@ const AuthForm = ({ type }: { type: FormType }) => {
             routing="path"
             path="/sign-up"
             signInUrl="/sign-in"
+            forceRedirectUrl="/onboarding"
           />
         )}
       </div>

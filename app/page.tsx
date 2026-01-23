@@ -1,15 +1,20 @@
-import { isAuthenticated } from "@/lib/actions/auth.action";
+import { getCurrentUser } from "@/lib/actions/auth.action";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import MobileNav from "@/components/MobileNav";
 
 export default async function LandingPage() {
-  const isUserAuthenticated = await isAuthenticated();
+  const user = await getCurrentUser();
 
-  // If authenticated, redirect to dashboard
-  if (isUserAuthenticated) {
-    redirect("/dashboard");
+  // If authenticated, redirect based on onboarding status
+  if (user) {
+    if (user.onboardingCompleted) {
+      redirect("/dashboard");
+    } else {
+      redirect("/onboarding");
+    }
   }
 
   return (
@@ -20,7 +25,7 @@ export default async function LandingPage() {
           <Image src="/logo.svg" alt="OraCruit Logo" width={38} height={32} />
           <h2 className="text-primary-100 text-2xl font-bold">OraCruit</h2>
         </Link>
-        <div className="flex gap-4">
+        <div className="hidden lg:flex gap-4">
           <Button
             asChild
             variant="ghost"
@@ -32,6 +37,7 @@ export default async function LandingPage() {
             <Link href="/sign-up">Get Started</Link>
           </Button>
         </div>
+        <MobileNav />
       </nav>
 
       {/* Hero Section */}

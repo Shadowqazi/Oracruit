@@ -32,10 +32,22 @@ interface CreateFeedbackParams {
   feedbackId?: string;
 }
 
+export type UserRole =
+  | "Student"
+  | "Teacher"
+  | "Developer"
+  | "Software Engineer"
+  | "Other";
+
 interface User {
-  name: string;
-  email: string;
   id: string;
+  name: string;
+  firstName?: string;
+  lastName?: string;
+  email: string;
+  role?: UserRole;
+  onboardingCompleted: boolean;
+  createdAt: string;
 }
 
 interface InterviewCardProps {
