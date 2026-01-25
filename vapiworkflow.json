@@ -1,5 +1,5 @@
 {
-  "name": "oracruit",
+  "name": "oracruit_final",
   "nodes": [
     {
       "name": "introduction",
@@ -7,8 +7,8 @@
       "isStart": true,
       "metadata": {
         "position": {
-          "x": -1087.6713927711542,
-          "y": -256.6061842738256
+          "x": 89.65034484863281,
+          "y": 96.00804138183594
         }
       },
       "prompt": "Greet the user politely and make them feel welcome.\nInform the user that you’ll need to collect some information to design the perfect interview for them.\nClearly state that you will ask for certain data to extract and that you will proceed by asking questions one by one.\nAfter each question, wait for the user’s response before asking the next.",
@@ -56,8 +56,8 @@
       "type": "conversation",
       "metadata": {
         "position": {
-          "x": -663.4590305390115,
-          "y": 223.63285014366096
+          "x": 89.65034484863281,
+          "y": 1125.4789428710938
         }
       },
       "prompt": "Say that the Interview will be generated shortly.",
@@ -71,48 +71,12 @@
       "type": "tool",
       "metadata": {
         "position": {
-          "x": -295.83164548612297,
-          "y": 142.76820359606143
+          "x": 89.65034484863281,
+          "y": 1903.3200988769531
         }
       },
       "tool": {
-        "type": "apiRequest",
-        "function": {
-          "name": "api_request_tool",
-          "description": "API request tool",
-          "parameters": {
-            "type": "object",
-            "properties": {},
-            "required": []
-          }
-        },
-        "server": {
-          "url": "https://oracruit.vercel.app/api/vapi/generate",
-          "credentialId": "3834dd35-6375-4f99-999b-8a8c45512cfe",
-          "timeoutSeconds": 20
-        },
-        "messages": [
-          {
-            "type": "request-start",
-            "content": "Please hold on. I'm sending a  request to the app.",
-            "blocking": true
-          },
-          {
-            "type": "request-complete",
-            "content": "The request has been  sent and your interview has been generated. Thank you for the call! \nBye!",
-            "role": "assistant",
-            "endCallAfterSpokenEnabled": true
-          },
-          {
-            "type": "request-failed",
-            "content": "Oops! Look like something went wrong when sending the data to the app! Please try again.",
-            "endCallAfterSpokenEnabled": true
-          }
-        ],
-        "name": "getUserData",
-        "url": "https://oracruit.vercel.app/api/vapi/generate",
-        "method": "POST",
-        "headers": null,
+        "url": "https://kinglike-charleen-unlusty.ngrok-free.dev/api/vapi/generate",
         "body": {
           "type": "object",
           "required": [
@@ -156,6 +120,41 @@
             }
           }
         },
+        "name": "getUserData",
+        "type": "apiRequest",
+        "method": "POST",
+        "server": {
+          "url": "https://oracruit.vercel.app/api/vapi/generate",
+          "credentialId": "3834dd35-6375-4f99-999b-8a8c45512cfe",
+          "timeoutSeconds": 20
+        },
+        "function": {
+          "name": "api_request_tool",
+          "parameters": {
+            "type": "object",
+            "required": [],
+            "properties": {}
+          },
+          "description": "API request tool"
+        },
+        "messages": [
+          {
+            "type": "request-start",
+            "content": "Please hold on. I'm sending a  request to the app.",
+            "blocking": true
+          },
+          {
+            "role": "assistant",
+            "type": "request-complete",
+            "content": "The request has been  sent and your interview has been generated. Thank you for the call! \nBye!",
+            "endCallAfterSpokenEnabled": true
+          },
+          {
+            "type": "request-failed",
+            "content": "Oops! Look like something went wrong when sending the data to the app! Please try again.",
+            "endCallAfterSpokenEnabled": true
+          }
+        ],
         "variableExtractionPlan": {
           "schema": {
             "type": "object",
@@ -171,8 +170,8 @@
       "type": "tool",
       "metadata": {
         "position": {
-          "x": 71.33188211406917,
-          "y": 68.58769132215069
+          "x": 89.65034484863281,
+          "y": 2681.0060119628906
         }
       },
       "tool": {

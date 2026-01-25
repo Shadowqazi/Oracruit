@@ -12,6 +12,7 @@
     "@ai-sdk/google": "^2.0.23",
     "@clerk/nextjs": "^6.36.8",
     "@clerk/themes": "^2.4.48",
+    "@google/generative-ai": "^0.24.1",
     "@hookform/resolvers": "^5.2.2",
     "@livekit/components-react": "^2.9.15",
     "@livekit/components-styles": "^1.1.6",
