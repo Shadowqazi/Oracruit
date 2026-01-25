@@ -77,7 +77,8 @@ export async function POST(request: Request) {
     console.log("[API Debug] Sending prompt to Gemini...");
 
     const { text: questions } = await generateText({
-      model: google("gemini-3-flash-preview"),
+      // model: google("gemini-3-flash-preview"),
+      model: google("gemini-flash-lite-latest"),
       prompt: prompt,
     });
 
