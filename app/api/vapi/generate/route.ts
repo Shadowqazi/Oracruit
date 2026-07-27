@@ -1,8 +1,36 @@
+import { timingSafeEqual } from "crypto";
 import { generateText } from "ai";
 import { google } from "@ai-sdk/google";
 import { db } from "@/firebase/admin";
 import { getRandomInterviewCover } from "@/lib/utils";
 import { auth } from "@clerk/nextjs/server";
+
+/**
+ * This endpoint has two legitimate callers:
+ *
+ *   1. A signed-in browser session (Clerk cookie present).
+ *   2. Vapi's servers, which invoke it as a workflow tool. That call is
+ *      server-to-server and carries no Clerk cookie, so identity arrives as
+ *      `userid` in the body (set from `variableValues` in components/Agent.tsx).
+ *
+ * Case 2 is why the route is public in middleware.ts. The body value is only
+ * trusted when the caller proves it is Vapi by presenting the shared secret --
+ * otherwise anyone could POST an arbitrary `userid` and write interviews into
+ * another user's records.
+ */
+function isTrustedVapiCaller(request: Request): boolean {
+  const expected = process.env.VAPI_SERVER_SECRET;
+  if (!expected) return false;
+
+  const provided =
+    request.headers.get("x-vapi-secret") ??
+    request.headers.get("x-vapi-signature");
+  if (!provided) return false;
+
+  const a = Buffer.from(provided);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
 
 export async function GET() {
   return Response.json(
@@ -17,48 +45,26 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  console.log("[API Debug] POST /api/vapi/generate called");
-
   try {
     const body = await request.json();
     const { type, role, level, techstack, amount, userid } = body;
 
-    console.log("[API Debug] Request body:", JSON.stringify(body, null, 2));
+    // A Clerk session always wins; the body is never consulted for a signed-in
+    // caller. Only a secret-bearing Vapi request may name its own user.
+    const { userId: sessionUserId } = await auth();
 
-    // Authentication Check
-    const { userId: authUserId } = await auth();
-    let finalUserId = authUserId;
+    let ownerId: string | null = sessionUserId;
 
-    if (!finalUserId) {
-      console.warn(
-        "[API Debug] No auth session found. Checking for userid in body..."
-      );
-      if (userid) {
-        console.log(`[API Debug] Using userid from body: ${userid}`);
-        finalUserId = userid;
-      } else {
-        console.error(
-          "[API Debug] Unauthorized: No auth session and no userid in body"
-        );
-        return Response.json(
-          { success: false, error: "Unauthorized" },
-          { status: 401 }
-        );
-      }
-    } else {
-      console.log(`[API Debug] Authenticated via Clerk: ${finalUserId}`);
-      // Optional: Verify body userid matches auth userid if both exist
-      if (userid && userid !== finalUserId) {
-        console.warn(
-          `[API Security] User ID mismatch: request=${userid}, auth=${finalUserId}`
-        );
-      }
+    if (!ownerId && isTrustedVapiCaller(request)) {
+      ownerId = typeof userid === "string" && userid ? userid : null;
     }
 
-    console.log(
-      "[API Debug] Proceeding with generation for user:",
-      finalUserId
-    );
+    if (!ownerId) {
+      return Response.json(
+        { success: false, error: "Unauthorized" },
+        { status: 401 }
+      );
+    }
 
     const prompt = `Prepare questions for a job interview.
         The job role is ${role}.
@@ -74,34 +80,24 @@ export async function POST(request: Request) {
         Thank you! <3
     `;
 
-    console.log("[API Debug] Sending prompt to Gemini...");
-
     const { text: questions } = await generateText({
       // model: google("gemini-3-flash-preview"),
       model: google("gemini-flash-lite-latest"),
       prompt: prompt,
     });
 
-    console.log(
-      "[API Debug] Gemini response received. Length:",
-      questions.length
-    );
-    console.log("[API Debug] Raw questions:", questions);
-
     let parsedQuestions;
     try {
       parsedQuestions = JSON.parse(questions);
-    } catch (parseError) {
-      console.error("[API Debug] Error parsing questions JSON:", parseError);
-      // Attempt to clean the response if it contains markdown code blocks
+    } catch {
+      // Retry after stripping markdown code fences the model sometimes adds.
       const cleanQuestions = questions
         .replace(/```json/g, "")
         .replace(/```/g, "")
         .trim();
       try {
         parsedQuestions = JSON.parse(cleanQuestions);
-      } catch (retryError) {
-        console.error("[API Debug] Retry parsing failed:", retryError);
+      } catch {
         throw new Error("Failed to parse generated questions");
       }
     }
@@ -112,21 +108,19 @@ export async function POST(request: Request) {
       level: level,
       techstack: techstack.split(","),
       questions: parsedQuestions,
-      userId: finalUserId,
+      userId: ownerId,
       finalized: true,
       coverImage: getRandomInterviewCover(),
       createdAt: new Date().toISOString(),
     };
 
-    console.log("[API Debug] Saving interview to Firebase...");
     const docRef = await db.collection("interviews").add(interview);
-    console.log("[API Debug] Interview saved with ID:", docRef.id);
 
     return Response.json({ success: true, id: docRef.id }, { status: 200 });
-  } catch (error: any) {
-    console.error("[API Debug] Error in POST REQUEST:", error);
+  } catch (error) {
+    console.error("POST /api/vapi/generate failed:", error);
     return Response.json(
-      { success: false, error: error.message || error },
+      { success: false, error: "Failed to generate interview" },
       { status: 500 }
     );
   }

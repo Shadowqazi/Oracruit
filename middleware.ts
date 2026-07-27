@@ -5,6 +5,9 @@ const isPublicRoute = createRouteMatcher([
   "/",
   "/sign-in(.*)",
   "/sign-up(.*)",
+  // Vapi's servers call this route as a workflow tool with no Clerk cookie, so
+  // it cannot sit behind auth.protect(). The route authenticates itself: a
+  // Clerk session, or the VAPI_SERVER_SECRET header. See the route handler.
   "/api/vapi/generate",
 ]);
 

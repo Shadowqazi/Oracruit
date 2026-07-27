@@ -70,6 +70,13 @@ Requires a `.env.local` with credentials for Clerk, Firebase (client + admin),
 Vapi, and Google Generative AI. Nothing runs without them — the voice session
 and both model calls all need live keys.
 
+One of these is security-relevant: **`VAPI_SERVER_SECRET`**. Vapi calls
+`/api/vapi/generate` server-to-server, with no Clerk cookie, so that route
+accepts an identity from the request body *only* when the caller presents this
+secret in an `x-vapi-secret` header. Set the same value in the Vapi workflow's
+API-request tool headers. If it is unset, the Vapi path is rejected and only
+signed-in browser sessions can generate interviews.
+
 ---
 
 ## Project layout
