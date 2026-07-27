@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Oracruit
 
-## Getting Started
+**Smart Prep for Smart Careers** — an AI-powered mock interview platform. You
+pick a role, seniority, and tech stack; the app generates a tailored question
+set, conducts the interview as a real-time *voice* conversation, then scores
+your performance against structured criteria and tells you what to fix.
 
-First, run the development server:
+Built as a final year project.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Why voice
+
+Typing answers into a textarea rehearses the wrong skill. Interviews are spoken,
+interrupted, and time-pressured — so Oracruit runs the interview through a
+real-time voice agent. You talk, it listens, it follows up. The transcript is
+what gets graded, not a polished draft you edited three times.
+
+---
+
+## How it works
+
+```
+onboarding → generate → interview → feedback
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Onboarding** captures role, experience level, and tech stack.
+2. **Question generation** (`app/api/vapi/generate/route.ts`) prompts Gemini
+   through the Vercel AI SDK to produce a question set matched to those inputs,
+   then persists the interview to Firestore.
+3. **The interview** runs as a live voice session — `components/Agent.tsx`
+   drives the Vapi web client through call state, streaming transcript, and
+   turn handling.
+4. **Feedback** (`lib/actions/general.action.ts`) sends the finished transcript
+   back to Gemini under a **Zod schema**, so the model returns validated
+   structured scores per category rather than free-form prose that has to be
+   parsed and hoped over.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+That last point is the part I'd defend in a code review: the grading step is
+schema-constrained. An LLM asked for "feedback" returns an essay; an LLM
+constrained by `feedbackSchema` returns fields you can store, sort, and trend.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Stack
 
-To learn more about Next.js, take a look at the following resources:
+| Layer | Choice |
+|---|---|
+| Framework | Next.js 16 (App Router, Turbopack), React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4, shadcn/ui, Radix primitives |
+| Auth | Clerk |
+| Data | Firebase Firestore + Firebase Admin SDK |
+| Voice | Vapi Web SDK, LiveKit |
+| Model | Google Gemini via Vercel AI SDK |
+| Validation | Zod, react-hook-form |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Running locally
 
-## Deploy on Vercel
+```bash
+npm install
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Then open http://localhost:3000.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Requires a `.env.local` with credentials for Clerk, Firebase (client + admin),
+Vapi, and Google Generative AI. Nothing runs without them — the voice session
+and both model calls all need live keys.
+
+---
+
+## Project layout
+
+```
+app/
+  (auth)/          sign-in, sign-up  — Clerk catch-all routes
+  (root)/          dashboard, onboarding, profile, interview/[id], feedback
+  api/vapi/        question generation endpoint
+components/        Agent (voice session), forms, interview cards, ui/
+lib/actions/       auth + interview/feedback server actions
+firebase/          client and admin initialization
+types/             shared TypeScript definitions
+```
+
+---
+
+## Status
+
+Working end to end. Known rough edges: the generation endpoint's fallback auth
+path is being tightened, and feedback categories are fixed rather than
+configurable per role.
+
+## Contributors
+
+[@IZAQ18](https://github.com/IZAQ18) · [@MHashirAbdullah](https://github.com/MHashirAbdullah)
